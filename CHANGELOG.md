@@ -1,15 +1,14 @@
-## AniPulse 0.11
+## AniPulse 0.12
 
-- 首页新增 ArtStation、Wallhaven 和摄影频道，支持混合推荐、连续加载和失败重试。
-- 优化频道导航，移除首页本地样图，保留离线标签库。
-- 精简安装包并保留原图画质。
+新增「设置 → 图库网络」，可查看 VPN 和系统 HTTP 代理状态，并测试 ArtStation 与 Wallhaven 的作品列表和缩略图。
 
-### 选择安装包
+使用 Clash VPN 时先留空端口，点击「保存并测试」。如果连接失败，可填写手机上 Clash 的 HTTP 或混合端口。手动代理仅用于这两个图库。
 
-- AniPulse-Phone64.apk 适用于 ARM64 手机，约 15.65 MB。
-- AniPulse-Phone32.apk 适用于 32 位 ARM 手机，约 15.17 MB。
-- AniPulse-Phone.apk 兼容以上两种架构，约 24.35 MB。应用内更新使用此包。
-- AniPulse-MuMu.apk 适用于 x86_64 模拟器，约 15.89 MB。ArtStation 和 Wallhaven 优先使用模拟器本地 7897 端口的 HTTP 代理。
+### 安装包
 
-在线图库可用性取决于网络。手机包已校验签名，尚未在实体手机上验证。
+- AniPulse-Phone.apk 为应用内更新使用的 ARM 通用包，约 24.38 MB。
+- AniPulse-Phone64.apk 适用于 ARM64 手机。
+- AniPulse-Phone32.apk 适用于 32 位 ARM 手机。
+- AniPulse-MuMu.apk 适用于 x86_64 模拟器。
 
+已在 MuMu 验证两个图库的连接，手机 VPN 模式仍待真机验证。
