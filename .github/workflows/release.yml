@@ -1,0 +1,20 @@
+name: Publish AniPulse
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish both builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat .release-parts/AniPulse-Phone.apk.part-* > AniPulse-Phone.apk
+          sha256sum -c SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" AniPulse-Phone.apk AniPulse-MuMu.apk SHA256SUMS --verify-tag --title "AniPulse $GITHUB_REF_NAME" --notes-file CHANGELOG.md
