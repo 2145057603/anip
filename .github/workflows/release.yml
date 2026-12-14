@@ -2,6 +2,7 @@ name: Publish AniPulse
 on:
   push:
     tags: ['v*']
+    branches: [main]
 permissions:
   contents: write
 jobs:
@@ -17,4 +18,8 @@ jobs:
         run: |
           cat .release-parts/AniPulse-Phone.apk.part-* > AniPulse-Phone.apk
           sha256sum -c SHA256SUMS
-          gh release create "$GITHUB_REF_NAME" AniPulse-Phone.apk AniPulse-MuMu.apk SHA256SUMS --verify-tag --title "AniPulse $GITHUB_REF_NAME" --notes-file CHANGELOG.md
+          tag="$GITHUB_REF_NAME"
+          if [ "$GITHUB_REF_TYPE" = branch ]; then tag=v0.10; fi
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" AniPulse-Phone.apk AniPulse-MuMu.apk SHA256SUMS --verify-tag --title "AniPulse $tag" --notes-file CHANGELOG.md
+
